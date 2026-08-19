@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarah Anamura Law | Premium Motion Concept</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+    :root { --midnight:#071624; --ocean:#12344f; --ink:#102432; --cream:#f2eee5; --gold:#c89a45; --gold-pale:#e8c983; --white:#fffdf8; --ease:cubic-bezier(.16,1,.3,1); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; overflow-x:hidden; color:var(--ink); background:var(--cream); font-family:"DM Sans",Arial,sans-serif; }
+    .hero { min-height:100vh; position:relative; isolation:isolate; overflow:hidden; background:var(--midnight); color:var(--white); }
+    .image { position:absolute; inset:0; z-index:-4; background:linear-gradient(90deg,rgba(5,17,29,.98) 0%,rgba(5,17,29,.89) 39%,rgba(5,17,29,.30) 74%,rgba(5,17,29,.14)),url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=2100&q=90') 70% center/cover; transform:scale(1.14); animation:cinema 13s var(--ease) forwards; }
+    .grain { position:absolute; inset:0; pointer-events:none; z-index:-1; opacity:.08; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"); }
+    .gold-arc { position:absolute; width:min(75vw,1050px); aspect-ratio:1; right:-31vw; top:-14vw; border:1px solid rgba(225,185,101,.45); border-radius:50%; animation:arc-in 1.8s var(--ease) .25s both; }
+    .gold-arc:before,.gold-arc:after { content:""; position:absolute; border:1px solid rgba(225,185,101,.2); border-radius:50%; inset:8%; }
+    .gold-arc:after { inset:18%; border-color:rgba(225,185,101,.12); }
+    .shell { width:min(1240px,calc(100% - 56px)); margin:auto; }
+    nav { height:94px; display:flex; justify-content:space-between; align-items:center; opacity:0; animation:fade .8s ease .25s forwards; }
+    .wordmark { color:white; text-decoration:none; line-height:1; font-family:"Playfair Display",Georgia,serif; font-weight:700; font-size:1.35rem; }
+    .wordmark small { display:block; margin-top:8px; color:var(--gold-pale); font:600 .59rem/1 "DM Sans",sans-serif; letter-spacing:.21em; text-transform:uppercase; }
+    .nav-action { color:#f8e9c7; font-size:.82rem; font-weight:700; letter-spacing:.06em; text-decoration:none; text-transform:uppercase; border-bottom:1px solid rgba(232,201,131,.65); padding:8px 0; }
+    .hero-content { min-height:calc(100vh - 94px); display:grid; align-content:center; padding:42px 0 112px; }
+    .kicker { overflow:hidden; margin:0 0 26px; color:var(--gold-pale); font-size:.73rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    .kicker span { display:block; transform:translateY(100%); animation:up .8s var(--ease) .5s forwards; }
+    h1 { max-width:800px; margin:0; font-family:"Playfair Display",Georgia,serif; font-size:clamp(3.65rem,7.8vw,8rem); font-weight:600; line-height:.93; letter-spacing:-.06em; }
+    h1 .line { display:block; overflow:hidden; padding-bottom:.07em; }
+    h1 em { color:var(--gold-pale); font-weight:600; }
+    h1 .line > span { display:block; transform:translateY(115%); animation:up 1.1s var(--ease) forwards; }
+    h1 .line:nth-child(1) > span { animation-delay:.6s; }
+    h1 .line:nth-child(2) > span { animation-delay:.73s; }
+    h1 .line:nth-child(3) > span { animation-delay:.86s; }
+    .bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:50px; margin-top:40px; opacity:0; transform:translateY(22px); animation:up .9s var(--ease) 1.18s forwards; }
+    .intro { max-width:470px; margin:0; color:#d7e0e5; font-size:1.04rem; line-height:1.65; }
+    .consult { display:inline-flex; align-items:center; gap:16px; color:var(--midnight); background:var(--gold-pale); padding:17px 20px 17px 23px; text-decoration:none; font-size:.9rem; font-weight:800; transition:transform .25s var(--ease),background .25s ease; }
+    .consult i { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:white; background:var(--midnight); font-style:normal; transition:transform .25s var(--ease); }
+    .consult:hover { transform:translateY(-5px); background:#f5d99d; }.consult:hover i{transform:translateX(4px)}
+    .side-note { position:absolute; right:28px; bottom:43px; color:rgba(255,255,255,.58); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); opacity:0; animation:fade .8s ease 1.55s forwards; }
+    .scroll { position:absolute; left:50%; bottom:30px; translate:-50%; width:1px; height:48px; background:rgba(255,255,255,.28); overflow:hidden; }.scroll:after{content:"";display:block;width:100%;height:100%;background:var(--gold-pale);transform:translateY(-100%);animation:scroll 2s ease-in-out 1.8s infinite}
+    .statement { min-height:58vh; display:grid; place-items:center; padding:110px 0; background:var(--cream); }.statement p{width:min(900px,calc(100% - 56px));margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,4.5vw,4.4rem);font-weight:600;line-height:1.08;letter-spacing:-.045em}.statement p span{color:#a7792e}
+    @keyframes up { to { opacity:1; transform:translateY(0); } } @keyframes fade { to { opacity:1; } } @keyframes cinema { to { transform:scale(1); } } @keyframes arc-in { from { opacity:0; transform:scale(.75) rotate(-18deg); } to { opacity:1; transform:scale(1) rotate(0); } } @keyframes scroll { 0%,18% { transform:translateY(-100%); } 72%,100% { transform:translateY(100%); } }
+    @media(max-width:720px){.shell{width:min(100% - 34px,1240px)}nav{height:80px}.gold-arc{width:130vw;right:-74vw;top:-26vw}.hero-content{min-height:calc(100vh - 80px);padding-bottom:90px}.bottom{align-items:flex-start;flex-direction:column;gap:26px}.side-note{display:none}.nav-action{font-size:.69rem}h1{font-size:clamp(3.25rem,15vw,5.4rem)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.image{transform:scale(1)} }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="image"></div><div class="grain"></div><div class="gold-arc"></div>
+    <div class="shell">
+      <nav><a class="wordmark" href="#">Sarah Anamura Law<small>Personal Injury · Massachusetts</small></a><a class="nav-action" href="tel:+17815551234">Speak with the firm ↗</a></nav>
+      <section class="hero-content">
+        <p class="kicker"><span>When the unexpected changes everything</span></p>
+        <h1><span class="line"><span>Protect what</span></span><span class="line"><span>matters <em>most.</em></span></span><span class="line"><span>Move forward.</span></span></h1>
+        <div class="bottom"><p class="intro">Sarah Anamura Law provides steady, individual advocacy for people navigating the aftermath of a serious injury.</p><a class="consult" href="tel:+17815551234">Request a case review <i>→</i></a></div>
+      </section>
+    </div>
+    <div class="side-note">SarahAnamuraLaw.com</div><div class="scroll"></div>
+  </main>
+  <section class="statement"><p>Personal injury representation should feel <span>human</span>—clear, measured, and centered on your next step.</p></section>
+</body>
+</html>
